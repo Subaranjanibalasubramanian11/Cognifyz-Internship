@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Shared visual system with previous Level 1 tasks
+   ========================================================================== */
+:root {
+  /* Neutral Palette */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-panel-bg: #f8fafc;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-placeholder: #94a3b8;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-input-border: rgba(15, 23, 42, 0.14);
+  --color-input-border-hover: rgba(15, 23, 42, 0.28);
+
+  /* Primary Accent */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-active: #1e40af;
+  --color-accent-soft: #eff6ff;
+  --color-accent-border: rgba(37, 99, 235, 0.2);
+  --color-accent-ring: rgba(37, 99, 235, 0.18);
+  --color-on-accent: #ffffff;
+
+  /* Validation State */
+  --color-error-text: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-error-border: rgba(185, 28, 28, 0.24);
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Sizing & Spacing */
+  --page-padding: clamp(1.25rem, 4vw, 3rem);
+  --card-padding: clamp(1.75rem, 4.5vw, 3rem);
+  --card-max-width: 560px;
+
+  /* Radii & Elevation */
+  --radius-card: 24px;
+  --radius-panel: 16px;
+  --radius-control: 12px;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 24px 60px -24px rgba(15, 23, 42, 0.06);
+  --shadow-button: 0 1px 2px rgba(37, 99, 235, 0.22);
+  --shadow-button-hover: 0 10px 22px -8px rgba(37, 99, 235, 0.4);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-ui: 0.2s var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   Base Reset & Global Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Layout: Centered Calculator Card
+   ========================================================================== */
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--page-padding);
+}
+
+.card {
+  width: 100%;
+  max-width: var(--card-max-width);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: var(--card-padding);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================================
+   Typography: Header & Description
+   ========================================================================== */
+.card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.card-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.card-description {
+  font-size: clamp(0.95rem, 1.2vw, 1rem);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   Form Inputs & "+" Operator Indicator
+   ========================================================================== */
+.calculator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inputs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.field-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.field-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 0.95rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  transition:
+    border-color var(--transition-ui),
+    box-shadow var(--transition-ui);
+}
+
+.field-group input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.field-group input:hover {
+  border-color: var(--color-input-border-hover);
+}
+
+.field-group input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-ring);
+}
+
+/* Invalid field cue */
+.field-group input[aria-invalid='true'] {
+  border-color: var(--color-error-text);
+}
+
+.field-group input[aria-invalid='true']:focus-visible {
+  outline-color: var(--color-error-text);
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.14);
+}
+
+/* Subtle circular "+" badge centered beside inputs */
+.operator-badge {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Inline validation message */
+.error-message {
+  padding: 0.7rem 0.95rem;
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-control);
+  color: var(--color-error-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Action Buttons
+   ========================================================================== */
+.actions-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn {
+  height: 48px;
+  padding: 0 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-ui),
+    border-color var(--transition-ui),
+    color var(--transition-ui),
+    box-shadow var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  flex: 1 1 auto;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  box-shadow: var(--shadow-button);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  background-color: var(--color-accent-active);
+  box-shadow: var(--shadow-button);
+}
+
+.btn-secondary {
+  flex: 0 0 auto;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  border-color: var(--color-input-border);
+}
+
+.btn-secondary:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-panel-bg);
+  border-color: var(--color-input-border-hover);
+}
+
+/* ==========================================================================
+   Highlighted Output Panel
+   ========================================================================== */
+.result-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.35rem 1.5rem;
+  background-color: var(--color-panel-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--transition-ui),
+    border-color var(--transition-ui);
+}
+
+/* Accent tint when displaying a calculated result */
+.result-panel.has-result {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+}
+
+.result-equation {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  word-break: break-word;
+}
+
+.result-panel.has-result .result-equation {
+  color: var(--color-text-secondary);
+}
+
+.result-value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text-muted);
+  word-break: break-word;
+}
+
+.result-panel.has-result .result-value {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Responsive Design: Stack Inputs Cleanly Below 520px
+   ========================================================================== */
+@media (max-width: 520px) {
+  .card {
+    border-radius: 20px;
+    padding: 1.5rem 1.25rem;
+    gap: 1.5rem;
+  }
+
+  .inputs-grid {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .operator-badge {
+    justify-self: center;
+    margin: 0;
+  }
+
+  .actions-row {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .field-group input,
+  .btn,
+  .result-panel {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

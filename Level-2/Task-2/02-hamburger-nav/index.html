@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure CSS Hamburger Navigation</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for brand/headings & Inter for nav/body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3 checkbox hack, no JS or frameworks) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky elevated glass header with pure-CSS hamburger menu -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="#home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Northstar</span>
+      </a>
+
+      <!-- Visually hidden checkbox (keeps keyboard focus intact, zero JS) -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+
+      <!-- Label acts as both the checkbox name and animated 3-bar icon -->
+      <label for="nav-toggle" class="hamburger-btn">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="sr-only">Toggle navigation menu</span>
+      </label>
+
+      <!-- Horizontal on desktop (>768px); collapsible dropdown card on <=768px -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#features">Features</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Minimal preview sections linked from navigation -->
+  <main class="page">
+    <section id="home" class="content-card" aria-labelledby="home-heading">
+      <p class="eyebrow">01 &middot; Home</p>
+      <h1 id="home-heading">Responsive navigation without JavaScript</h1>
+      <p>
+        This header adapts cleanly from a spacious horizontal bar on desktop
+        to an animated hamburger dropdown menu on tablet and mobile using only
+        semantic HTML5 and the pure-CSS checkbox pattern.
+      </p>
+    </section>
+
+    <section id="features" class="content-card" aria-labelledby="features-heading">
+      <p class="eyebrow">02 &middot; Features</p>
+      <h2 id="features-heading">Smooth transitions and keyboard clarity</h2>
+      <p>
+        The three-bar icon morphs smoothly into a close mark when toggled, while
+        desktop links reveal an animated underline on hover. Keeping the hidden
+        checkbox focusable guarantees clear keyboard focus rings on every
+        device.
+      </p>
+    </section>
+
+    <section id="about" class="content-card" aria-labelledby="about-heading">
+      <p class="eyebrow">03 &middot; About</p>
+      <h2 id="about-heading">Minimalist glass header system</h2>
+      <p>
+        Designed to stay consistent with earlier modules, the sticky navigation
+        bar pairs a translucent white surface with subtle backdrop blur, a
+        hairline border, and balanced spacing across screen sizes.
+      </p>
+    </section>
+
+    <section id="projects" class="content-card" aria-labelledby="projects-heading">
+      <p class="eyebrow">04 &middot; Projects</p>
+      <h2 id="projects-heading">Built for real-world layouts</h2>
+      <p>
+        Whether anchoring a documentation portal, product landing page, or
+        personal portfolio, a lightweight CSS-only menu keeps initial payloads
+        tiny and interaction immediate.
+      </p>
+    </section>
+
+    <section id="contact" class="content-card" aria-labelledby="contact-heading">
+      <p class="eyebrow">05 &middot; Contact</p>
+      <h2 id="contact-heading">Let&rsquo;s build something thoughtful</h2>
+      <p>
+        Reach out at
+        <span class="inline-accent">hello@northstar.example</span> with notes,
+        ideas, or collaboration inquiries.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

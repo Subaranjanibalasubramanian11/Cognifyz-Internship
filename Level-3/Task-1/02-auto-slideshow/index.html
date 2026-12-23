@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure CSS Automatic Slideshow</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings & Inter for body/UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3 @keyframes slideshow, no JS or frameworks) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="container">
+      <!-- Header introducing the CSS-only slideshow -->
+      <header class="page-header">
+        <span class="eyebrow">Level 3 &middot; Pure CSS Motion</span>
+        <h1>Automatic Image Slideshow</h1>
+        <p>
+          Four curated photographs crossfade seamlessly every 4 seconds using
+          only CSS <code>@keyframes</code>. Hover over the frame to pause on
+          any slide.
+        </p>
+      </header>
+
+      <!-- Elevated white card housing the 16:9 slideshow, dots, and progress bar -->
+      <section class="slideshow-card" aria-label="Automatic photography slideshow">
+        <!-- Widescreen 16:9 viewport -->
+        <div class="slideshow-stage">
+          <!-- Slide 1 -->
+          <figure class="slide slide-1">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85"
+              alt="Calm river winding through a misty mountain valley surrounded by pines and granite cliffs"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption class="slide-caption">
+              <span class="caption-index">01 / 04</span>
+              <h2>Alpine Stillness</h2>
+              <p>Soft mist settling along granite cliffs and quiet alpine waters.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Slide 2 -->
+          <figure class="slide slide-2">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85"
+              alt="Sunlit modern architectural workspace with clean glass partitions and minimalist desks"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption class="slide-caption">
+              <span class="caption-index">02 / 04</span>
+              <h2>Glass Studio</h2>
+              <p>Balanced daylight and clean geometry built for focused collaboration.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Slide 3 -->
+          <figure class="slide slide-3">
+            <img
+              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=85"
+              alt="Minimalist sunlit room with neutral tones, clean shelving, and balanced interior styling"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="slide-caption">
+              <span class="caption-index">03 / 04</span>
+              <h2>Warm Minimalism</h2>
+              <p>Restrained textures and open space framing calm everyday living.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Slide 4 -->
+          <figure class="slide slide-4">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85"
+              alt="Upward perspective of sleek modern glass skyscraper facades forming geometric lines"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="slide-caption">
+              <span class="caption-index">04 / 04</span>
+              <h2>Urban Geometry</h2>
+              <p>Architectural steel and glass lines rising cleanly into the sky.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Bottom control footer: synced dot indicators, pause hint & progress bar -->
+        <div class="slideshow-footer">
+          <div class="dots" aria-hidden="true">
+            <span class="dot dot-1"></span>
+            <span class="dot dot-2"></span>
+            <span class="dot dot-3"></span>
+            <span class="dot dot-4"></span>
+          </div>
+
+          <span class="pause-hint">Hover to pause</span>
+        </div>
+
+        <!-- Continuous pure-CSS progress bar synced to each 4-second slide -->
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

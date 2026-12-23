@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Shared visual system with Level 1 tasks
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-media-fallback: #e2e8f0;
+
+  /* Primary Accent */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-active: #1e40af;
+  --color-accent-soft: #eff6ff;
+  --color-on-accent: #ffffff;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii & Elevation */
+  --radius-card: 24px;
+  --radius-button: 12px;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 24px 60px -24px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 20px 44px -14px rgba(15, 23, 42, 0.12),
+    0 32px 72px -24px rgba(15, 23, 42, 0.08);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-ui: 0.25s var(--ease-out-expo);
+  --transition-media: 0.6s var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   Global Page Overrides
+   ========================================================================== */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Card Surface, Hover Elevation & Media Zoom
+   ========================================================================== */
+.feature-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-ui),
+    box-shadow var(--transition-ui);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-media {
+  overflow: hidden;
+  background-color: var(--color-media-fallback);
+}
+
+.card-media img {
+  transition: transform var(--transition-media);
+  will-change: transform;
+}
+
+.feature-card:hover .card-media img {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Typography, Badge & Button Customization
+   ========================================================================== */
+.category-badge {
+  padding: 0.45rem 0.85rem;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.feature-card .card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.feature-card .card-text {
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.btn-accent {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.22);
+  transition:
+    background-color var(--transition-ui),
+    box-shadow var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+.btn-accent:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.42);
+  transform: translateY(-1px);
+}
+
+.btn-accent:active {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent-active);
+  transform: translateY(0) scale(0.98);
+}
+
+/* Clear keyboard focus outline */
+.btn-accent:focus-visible {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Accessibility: Respect Reduced Motion Preferences
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .feature-card,
+  .card-media img,
+  .btn-accent {
+    transition: none;
+  }
+
+  .feature-card:hover,
+  .feature-card:hover .card-media img,
+  .btn-accent:hover,
+  .btn-accent:active {
+    transform: none;
+  }
+}

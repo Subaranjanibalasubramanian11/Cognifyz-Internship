@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Shared visual system with Level 1 Task 1
+   ========================================================================== */
+:root {
+  /* Neutral Palette */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-pill-bg: #f1f5f9;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-on-accent: #ffffff;
+
+  /* Dynamic Interactive Accent (updated by script.js via CSS custom properties) */
+  --btn-bg: #2563eb;
+  --btn-hover: #1d4ed8;
+  --btn-shadow: color-mix(in srgb, var(--btn-bg) 36%, transparent);
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Sizing & Spacing */
+  --page-padding: clamp(1.25rem, 4vw, 3rem);
+  --card-padding: clamp(2rem, 5vw, 3.25rem);
+  --card-max-width: 520px;
+
+  /* Radii & Elevation */
+  --radius-card: 24px;
+  --radius-button: 14px;
+  --radius-pill: 999px;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 24px 60px -24px rgba(15, 23, 42, 0.06);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-ui: 0.25s var(--ease-out-expo);
+  --transition-color: 0.35s var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   Base Reset & Global Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Layout: Centered Card
+   ========================================================================== */
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--page-padding);
+}
+
+.card {
+  width: 100%;
+  max-width: var(--card-max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.75rem;
+  padding: var(--card-padding);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================================
+   Typography: Heading & Description
+   ========================================================================== */
+.card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.card-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.card-description {
+  font-size: clamp(0.95rem, 1.25vw, 1.025rem);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  max-width: 38ch;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Interactive Button
+   ========================================================================== */
+.action-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.color-btn {
+  width: 100%;
+  max-width: 300px;
+  min-height: 54px;
+  padding: 0.875rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-on-accent);
+  background-color: var(--btn-bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 10px 24px -10px var(--btn-shadow);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-color),
+    box-shadow var(--transition-color),
+    transform var(--transition-ui);
+}
+
+.color-btn:hover {
+  background-color: var(--btn-hover);
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.08),
+    0 14px 28px -10px var(--btn-shadow);
+  transform: translateY(-2px);
+}
+
+.color-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Clear keyboard focus accessibility */
+.color-btn:focus-visible {
+  outline: 3px solid var(--btn-bg);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Live Status Pill & Click Counter
+   ========================================================================== */
+.status-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 0.9rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.95rem;
+  background-color: var(--color-pill-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.color-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--btn-bg);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+  transition: background-color var(--transition-color);
+  flex-shrink: 0;
+}
+
+.click-counter {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Responsive Design: Mobile Adjustments
+   ========================================================================== */
+@media (max-width: 480px) {
+  .card {
+    border-radius: 20px;
+    padding: 1.75rem 1.35rem;
+    gap: 1.5rem;
+  }
+
+  .color-btn {
+    max-width: none;
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .color-btn,
+  .color-swatch {
+    transition: none;
+  }
+
+  .color-btn:hover,
+  .color-btn:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Apply for the Web Developer Internship at Cognifyz Technologies (Remote, 20/12/2026 – 20/01/2027). Build real-world projects with HTML5, CSS3, JavaScript, and Bootstrap 5."
+  />
+  <title>Web Developer Internship | Cognifyz Technologies</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings & Inter for body/UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3, no frameworks) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- External Vanilla JavaScript (deferred until DOM is parsed) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- ======================================================================
+       Sticky Glass Navigation Bar
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Cognifyz Technologies Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Cognifyz <span>Technologies</span></span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle (controlled via script.js) -->
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#overview" class="nav-link">Overview</a></li>
+          <li><a href="#highlights" class="nav-link">Highlights</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-sm js-open-modal">
+          Apply Now
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         Hero Section
+         ==================================================================== -->
+    <section class="hero-section">
+      <div class="container hero-inner">
+        <div class="status-pill reveal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Remote Internship &middot; 20/12/2026 &ndash; 20/01/2027</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Web Developer Internship Opportunities at Cognifyz Technologies
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          Launch your front-end journey in a structured one-month remote program
+          focused on practical projects, responsive design systems, and
+          real-world web engineering fundamentals.
+        </p>
+
+        <div class="hero-actions reveal">
+          <button type="button" class="btn btn-primary btn-lg js-open-modal">
+            Apply Now
+          </button>
+          <a href="#overview" class="btn btn-secondary btn-lg">
+            Learn More
+          </a>
+        </div>
+
+        <!-- Subtle key program facts strip -->
+        <dl class="hero-facts reveal" aria-label="Key internship details">
+          <div class="fact-item">
+            <dt>Duration</dt>
+            <dd>20/12/2026 &ndash; 20/01/2027</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Work Mode</dt>
+            <dd>100% Remote</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Track</dt>
+            <dd>Front-End Web Development</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Overview / Brief Introduction Section
+         ==================================================================== -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="overview-card reveal">
+          <div class="overview-copy">
+            <p class="eyebrow">Program Overview</p>
+            <h2>A focused path from fundamentals to portfolio-ready work</h2>
+            <p>
+              The Cognifyz Technologies Web Developer Internship runs remotely
+              from <strong>20/12/2026 to 20/01/2027</strong>. Interns progress
+              through hands-on assignments covering semantic markup, modern CSS
+              layouts, interactive JavaScript, and responsive frameworks—building
+              practical artifacts you can showcase confidently on GitHub and
+              LinkedIn.
+            </p>
+          </div>
+
+          <ol class="roadmap" aria-label="Internship progression levels">
+            <li class="roadmap-item">
+              <span class="roadmap-step">01</span>
+              <div>
+                <h3>Core Foundations</h3>
+                <p>Semantic HTML5, clean CSS3 styling, forms, and DOM basics.</p>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-step">02</span>
+              <div>
+                <h3>Responsive Systems</h3>
+                <p>Bootstrap 5 grids, CSS media queries, and mobile-first menus.</p>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-step">03</span>
+              <div>
+                <h3>Interactive Showcase</h3>
+                <p>Pure CSS galleries, slideshows, and a polished landing page.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Highlights & Benefits Section (3 + 2 Bento Symmetry on Desktop)
+         ==================================================================== -->
+    <section id="highlights" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Highlights &amp; Benefits</p>
+          <h2>Everything you need to grow with confidence</h2>
+          <p>
+            Designed to turn classroom knowledge into measurable, demonstrable
+            front-end engineering experience.
+          </p>
+        </header>
+
+        <div class="benefits-grid">
+          <!-- Benefit 1 -->
+          <article class="benefit-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Real-World Projects</h3>
+            <p>
+              Complete structured, industry-style web development tasks rather
+              than passive exercises, sharpening practical problem-solving skills.
+            </p>
+          </article>
+
+          <!-- Benefit 2 -->
+          <article class="benefit-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Mentorship &amp; Guidance</h3>
+            <p>
+              Learn best practices for clean code, accessibility, and modern UI
+              architecture with clear milestones throughout the month.
+            </p>
+          </article>
+
+          <!-- Benefit 3 -->
+          <article class="benefit-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Responsive Web Practice</h3>
+            <p>
+              Gain hands-on fluency adapting layouts across desktop, tablet, and
+              mobile viewports using CSS media queries and Bootstrap 5.
+            </p>
+          </article>
+
+          <!-- Benefit 4 -->
+          <article class="benefit-card benefit-wide reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <h3>Verified Internship Certificate</h3>
+            <p>
+              Earn a verifiable completion certificate from Cognifyz
+              Technologies recognizing your dedication and completed deliverables
+              across the cohort.
+            </p>
+          </article>
+
+          <!-- Benefit 5 -->
+          <article class="benefit-card benefit-wide reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>LinkedIn Portfolio Showcase</h3>
+            <p>
+              Publish your completed tasks, repositories, and live demos to
+              strengthen your GitHub profile and stand out to recruiters on
+              LinkedIn.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Qualifications & Desired Skills Section
+         ==================================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="skills-layout reveal">
+          <div class="skills-intro">
+            <p class="eyebrow">Qualifications &amp; Skills</p>
+            <h2>What we look for in applicants</h2>
+            <p>
+              You don&rsquo;t need years of industry experience—just solid
+              fundamentals, consistency, and curiosity to build clean interfaces
+              that work for real users.
+            </p>
+
+            <ul class="qualification-list">
+              <li>Basic familiarity with building and styling static web pages</li>
+              <li>Ability to complete remote milestones independently and on time</li>
+              <li>Clear communication and openness to feedback</li>
+            </ul>
+          </div>
+
+          <div class="skills-panel" aria-label="Desired technical skills">
+            <h3 class="skills-panel-title">Desired Skills</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">HTML5</li>
+              <li class="skill-tag">CSS3</li>
+              <li class="skill-tag">JavaScript</li>
+              <li class="skill-tag">Bootstrap 5</li>
+              <li class="skill-tag">Responsive Design</li>
+              <li class="skill-tag">Git / GitHub</li>
+              <li class="skill-tag">Problem-Solving Mindset</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         High-Contrast Call-to-Action Banner
+         ==================================================================== -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-copy">
+            <h2>Ready to start your internship journey?</h2>
+            <p>
+              Join the remote cohort running 20/12/2026 &ndash; 20/01/2027 and
+              build a portfolio of clean, responsive web projects.
+            </p>
+          </div>
+          <button type="button" class="btn btn-cta-light btn-lg js-open-modal">
+            Apply Now
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer with Official Contact Information
+       ====================================================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-text">Cognifyz <span>Technologies</span></span>
+          </div>
+          <p>
+            Empowering aspiring web developers through structured remote
+            internships, practical projects, and clean engineering habits.
+          </p>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Official Contact</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:contact@cognifyz.com">contact@cognifyz.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Website</span>
+              <a href="https://www.cognifyz.com" target="_blank" rel="noopener noreferrer">
+                www.cognifyz.com
+              </a>
+            </li>
+            <li>
+              <span class="contact-label">LinkedIn</span>
+              <a
+                href="https://www.linkedin.com/company/cognifyz-technologies"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @cognifyz-Technologies
+              </a>
+            </li>
+            <li>
+              <span class="contact-label">Instagram</span>
+              <a
+                href="https://www.instagram.com/cognifyz_tech"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @cognifyz_tech
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Cognifyz Technologies. All rights reserved.</p>
+        <p>Web Developer Internship &middot; Remote</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Accessible "Apply Now" Application Modal Dialog
+       ====================================================================== -->
+  <div
+    id="apply-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-describedby="modal-subtitle"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-dialog" role="document">
+      <button
+        type="button"
+        class="modal-close"
+        data-close-modal
+        aria-label="Close application form"
+      >
+        &times;
+      </button>
+
+      <!-- Application Form State -->
+      <div id="apply-form-view">
+        <header class="modal-header">
+          <p class="eyebrow">Cohort: 20/12/2026 &ndash; 20/01/2027</p>
+          <h2 id="modal-title">Apply for Web Developer Internship</h2>
+          <p id="modal-subtitle">
+            Complete the short form below to register your interest for the
+            remote program.
+          </p>
+        </header>
+
+        <form id="application-form" class="apply-form" novalidate>
+          <div class="form-field">
+            <label for="applicant-name">Full Name <span class="req">*</span></label>
+            <input
+              id="applicant-name"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              placeholder="Alex Rivera"
+              required
+            />
+            <span class="field-error" id="error-name" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="applicant-email">Email Address <span class="req">*</span></label>
+            <input
+              id="applicant-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="alex@example.com"
+              required
+            />
+            <span class="field-error" id="error-email" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="applicant-portfolio">
+              GitHub / Portfolio URL <span class="optional">(optional)</span>
+            </label>
+            <input
+              id="applicant-portfolio"
+              name="portfolio"
+              type="url"
+              placeholder="https://github.com/username"
+            />
+            <span class="field-error" id="error-portfolio" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="applicant-note">
+              Why are you interested in this internship? <span class="req">*</span>
+            </label>
+            <textarea
+              id="applicant-note"
+              name="note"
+              rows="3"
+              placeholder="Share a brief note about your skills and what you hope to build..."
+              required
+            ></textarea>
+            <span class="field-error" id="error-note" role="alert"></span>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal>
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Submit Application
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Submission Confirmation State -->
+      <div id="apply-success-view" class="success-view" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 id="success-heading">Application Received!</h2>
+        <p id="success-message">
+          Thank you for applying to the Cognifyz Technologies Web Developer
+          Internship. We will review your details and reach out shortly.
+        </p>
+        <button type="button" class="btn btn-primary" data-close-modal>
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

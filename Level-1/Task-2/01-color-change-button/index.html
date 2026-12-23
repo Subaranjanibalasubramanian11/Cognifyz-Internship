@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Changing Button</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings & Inter for body/UI text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3, no frameworks) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- External Vanilla JavaScript (deferred until DOM is parsed) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Main viewport wrapper centering the interactive card -->
+  <main class="page">
+    <section class="card" aria-labelledby="page-heading">
+      <header class="card-header">
+        <h1 id="page-heading">Interactive Color Button</h1>
+        <p class="card-description">
+          Click the button below to cycle smoothly through a curated palette of
+          accessible colors powered by Vanilla JavaScript.
+        </p>
+      </header>
+
+      <!-- Single prominent interactive button (no inline event handlers) -->
+      <div class="action-area">
+        <button id="color-button" class="color-btn" type="button">
+          Click to Change Color
+        </button>
+      </div>
+
+      <!-- Live status pill displaying active color name, hex code, and click count -->
+      <div class="status-group" aria-live="polite" aria-atomic="true">
+        <div class="status-pill">
+          <span class="color-swatch" aria-hidden="true"></span>
+          <span id="color-status">Cobalt Blue &bull; #2563EB</span>
+        </div>
+        <span id="click-counter" class="click-counter">0 clicks</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

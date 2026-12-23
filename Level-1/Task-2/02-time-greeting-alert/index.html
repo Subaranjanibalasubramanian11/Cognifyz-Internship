@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time-Based Greeting Alert</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings/clock & Inter for body/UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3, no frameworks) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- External Vanilla JavaScript (deferred until DOM is parsed) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Main viewport wrapper centering the greeting card -->
+  <main class="page">
+    <section class="card" aria-labelledby="page-heading">
+      <!-- Subtle time-period badge updated dynamically by script.js -->
+      <div id="period-badge" class="period-badge" data-period="morning">
+        <span class="period-dot" aria-hidden="true"></span>
+        <span id="period-label">Morning</span>
+      </div>
+
+      <header class="card-header">
+        <h1 id="page-heading">Time-Based Greeting</h1>
+        <p class="card-description">
+          Click the button below to trigger a native alert box with a greeting
+          tailored to your current local time.
+        </p>
+      </header>
+
+      <!-- Live local clock (hours, minutes, seconds, AM/PM) -->
+      <div class="clock-panel" role="timer" aria-label="Current local time">
+        <span id="clock-time" class="clock-time">12:00:00</span>
+        <span id="clock-meridiem" class="clock-meridiem">AM</span>
+      </div>
+
+      <!-- Inline greeting summary announced politely when the period changes -->
+      <p id="greeting-summary" class="greeting-summary" aria-live="polite">
+        Loading your local greeting&hellip;
+      </p>
+
+      <!-- Trigger button opening the native JavaScript alert() dialog -->
+      <div class="action-area">
+        <button id="greeting-button" class="primary-btn" type="button">
+          Show Greeting Alert
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

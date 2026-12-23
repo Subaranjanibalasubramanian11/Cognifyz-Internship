@@ -1,0 +1,238 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Shared visual system with 01-simple-webpage
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-input-border: rgba(15, 23, 42, 0.14);
+  --color-input-border-hover: rgba(15, 23, 42, 0.28);
+
+  /* Primary Accent */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-active: #1e40af;
+  --color-accent-ring: rgba(37, 99, 235, 0.18);
+  --color-on-accent: #ffffff;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Sizing & Spacing */
+  --page-padding: clamp(1.25rem, 4vw, 3rem);
+  --card-padding: clamp(1.75rem, 4.5vw, 3rem);
+  --card-max-width: 560px;
+
+  /* Radii & Elevation */
+  --radius-card: 24px;
+  --radius-control: 12px;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 24px 60px -24px rgba(15, 23, 42, 0.06);
+  --shadow-button: 0 1px 2px rgba(37, 99, 235, 0.2);
+  --shadow-button-hover: 0 8px 20px -6px rgba(37, 99, 235, 0.42);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-ui: 0.2s var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   Base Reset & Global Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Layout: Centered Form Card
+   ========================================================================== */
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--page-padding);
+}
+
+.form-card {
+  width: 100%;
+  max-width: var(--card-max-width);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: var(--card-padding);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================================
+   Typography: Header & Description
+   ========================================================================== */
+.form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.form-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.form-description {
+  font-size: clamp(0.95rem, 1.2vw, 1rem);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   Form Controls: Label, Single Input & Submit Button
+   ========================================================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* Horizontal row on desktop/tablet; stacks below 520px */
+.form-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.form-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  transition:
+    border-color var(--transition-ui),
+    box-shadow var(--transition-ui);
+}
+
+.form-row input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-row input:hover {
+  border-color: var(--color-input-border-hover);
+}
+
+.form-row input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-ring);
+}
+
+/* Primary Submit Button */
+.form-row button {
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 0 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-ui),
+    box-shadow var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+.form-row button:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(-1px);
+}
+
+.form-row button:active {
+  background-color: var(--color-accent-active);
+  box-shadow: var(--shadow-button);
+  transform: translateY(0) scale(0.98);
+}
+
+.form-row button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Responsive Design: Stack Input & Button on Narrow Screens
+   ========================================================================== */
+@media (max-width: 520px) {
+  .form-card {
+    border-radius: 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-row button {
+    width: 100%;
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .form-row input,
+  .form-row button {
+    transition: none;
+  }
+
+  .form-row button:hover,
+  .form-row button:active {
+    transform: none;
+  }
+}

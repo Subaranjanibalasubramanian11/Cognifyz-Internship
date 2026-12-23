@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Navigation Menu</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for brand/headings & Inter for links/body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3, no frameworks or JavaScript) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky elevated header containing brand mark and 3-link navigation -->
+  <header class="site-header">
+    <div class="nav-container">
+      <!-- Non-link brand mark so the menu strictly contains three links -->
+      <span class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Minimal Studio
+      </span>
+
+      <!-- Primary navigation: strictly THREE links (Home, About, Contact) -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link is-active" href="#home" aria-current="page">Home</a>
+          </li>
+          <li>
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li>
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Smooth-scrolling target sections styled in the shared card design system -->
+  <main class="page">
+    <section id="home" class="content-card" aria-labelledby="home-heading">
+      <p class="section-eyebrow">01</p>
+      <h1 id="home-heading">Simple, clear navigation</h1>
+      <p>
+        Good navigation gets out of the way. With three purposeful links,
+        balanced spacing, and crisp visual feedback, visitors immediately know
+        where they are and where they can go next on any screen size.
+      </p>
+    </section>
+
+    <section id="about" class="content-card" aria-labelledby="about-heading">
+      <p class="section-eyebrow">02</p>
+      <h2 id="about-heading">About this layout</h2>
+      <p>
+        Built entirely with semantic HTML5 and modern CSS3, this interface pairs
+        a sticky elevated header with smooth in-page anchor scrolling. No
+        JavaScript or third-party frameworks are needed to deliver an animated
+        hover underline, clear keyboard focus states, and a responsive layout.
+      </p>
+    </section>
+
+    <section id="contact" class="content-card" aria-labelledby="contact-heading">
+      <p class="section-eyebrow">03</p>
+      <h2 id="contact-heading">Get in touch</h2>
+      <p>
+        Have a question about clean front-end fundamentals, semantic markup, or
+        editorial CSS systems? Reach out at
+        <span class="inline-highlight">hello@minimalstudio.example</span> and
+        start a conversation.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

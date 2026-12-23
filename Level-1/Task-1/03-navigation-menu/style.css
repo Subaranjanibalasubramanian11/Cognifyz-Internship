@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Shared visual system with 01-simple-webpage and 02-basic-form
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-glass: rgba(255, 255, 255, 0.92);
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(15, 23, 42, 0.08);
+
+  /* Primary Accent */
+  --color-accent: #2563eb;
+  --color-accent-soft: rgba(37, 99, 235, 0.08);
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Sizing & Spacing */
+  --page-padding: clamp(1rem, 4vw, 2.5rem);
+  --container-max-width: 960px;
+  --card-padding: clamp(2rem, 5vw, 3.5rem);
+
+  /* Radii & Elevation */
+  --radius-nav: 18px;
+  --radius-card: 24px;
+  --shadow-soft:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 24px 60px -24px rgba(15, 23, 42, 0.06);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-ui: 0.25s var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   Base Reset & Smooth Scrolling
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Header & Elevated Navigation Bar
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem var(--page-padding) 0;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0.875rem clamp(1rem, 3vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  background-color: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-nav);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Brand wordmark */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Navigation list */
+.nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+/* Individual navigation link with animated hover underline */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-ui);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-ui);
+}
+
+/* Hover & press states */
+.nav-link:hover {
+  color: var(--color-text-primary);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link:active {
+  color: var(--color-accent);
+}
+
+/* Keyboard focus accessibility */
+.nav-link:focus-visible {
+  color: var(--color-text-primary);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Default active state styling (Home on initial load) */
+.nav-link.is-active {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Pure CSS active link switching when navigating to #about or #contact */
+body:has(#about:target) .nav-link.is-active,
+body:has(#contact:target) .nav-link.is-active {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+body:has(#about:target) .nav-link.is-active::after,
+body:has(#contact:target) .nav-link.is-active::after {
+  transform: scaleX(0);
+}
+
+body:has(#about:target) .nav-link.is-active:hover::after,
+body:has(#contact:target) .nav-link.is-active:hover::after {
+  transform: scaleX(1);
+}
+
+body:has(#about:target) .nav-link[href="#about"],
+body:has(#contact:target) .nav-link[href="#contact"] {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+body:has(#about:target) .nav-link[href="#about"]::after,
+body:has(#contact:target) .nav-link[href="#contact"]::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Main Content & Smooth-Scrolling Sections
+   ========================================================================== */
+.page {
+  width: 100%;
+  max-width: calc(var(--container-max-width) + var(--page-padding) * 2);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--page-padding) clamp(4rem, 10vw, 7rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.content-card {
+  /* Offset anchor scroll position so headings clear the sticky header */
+  scroll-margin-top: 6.5rem;
+  min-height: clamp(260px, 42vh, 380px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: var(--card-padding);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  transition: border-color var(--transition-ui);
+}
+
+/* Subtle accent highlight when a section is targeted via navigation */
+.content-card:target {
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+.section-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.content-card h1,
+.content-card h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.content-card h1 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+}
+
+.content-card h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.content-card p:not(.section-eyebrow) {
+  font-size: clamp(0.975rem, 1.25vw, 1.0625rem);
+  color: var(--color-text-secondary);
+  max-width: 60ch;
+}
+
+.inline-highlight {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Responsive Design: Tablet & Mobile (Prevent Horizontal Overflow)
+   ========================================================================== */
+@media (max-width: 560px) {
+  .site-header {
+    padding-top: 0.75rem;
+  }
+
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.875rem 1rem;
+    border-radius: 16px;
+  }
+
+  .nav-list {
+    gap: 1.5rem;
+  }
+
+  .content-card {
+    scroll-margin-top: 7.75rem;
+    border-radius: 20px;
+    min-height: 240px;
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-link,
+  .nav-link::after,
+  .content-card {
+    transition: none;
+  }
+}

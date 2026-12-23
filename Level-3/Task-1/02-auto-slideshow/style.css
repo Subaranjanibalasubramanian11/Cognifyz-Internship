@@ -1,0 +1,415 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Shared minimalist design system across Levels 1, 2 & 3
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-track: #e2e8f0;
+  --color-dot-inactive: #cbd5e1;
+
+  /* Primary Accent */
+  --color-accent: #2563eb;
+  --color-accent-soft: #eff6ff;
+  --color-accent-border: rgba(37, 99, 235, 0.22);
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Slideshow Timing Math:
+     - 4 slides x 4s per slide = 16s total cycle duration
+     - 0.8s crossfade = 0.8 / 16 = 5% of total cycle
+  */
+  --slide-duration: 4s;
+  --cycle-duration: 16s;
+
+  /* Layout & Radii */
+  --container-max: 960px;
+  --page-padding: clamp(1.25rem, 4vw, 2.75rem);
+  --radius-card: 24px;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 14px 36px -14px rgba(15, 23, 42, 0.1),
+    0 28px 64px -28px rgba(15, 23, 42, 0.08);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Base Reset & Global Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Page Layout & Header
+   ========================================================================== */
+.page {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: clamp(2.25rem, 5vw, 4rem) var(--page-padding);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.page-header {
+  max-width: 620px;
+  margin: 0 auto clamp(2rem, 4vw, 2.75rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.eyebrow {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.page-header p {
+  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+  line-height: 1.68;
+}
+
+/* ==========================================================================
+   Slideshow Card Frame & 16:9 Stage
+   ========================================================================== */
+.slideshow-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.slideshow-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+/* All four slides sit stacked cleanly inside the 16:9 viewport */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: slideCrossfade var(--cycle-duration) infinite ease-in-out;
+  will-change: opacity;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: kenBurns var(--cycle-duration) infinite ease-out;
+  will-change: transform;
+}
+
+/* Staggered negative delays place Slide 1 at 5% (fully visible) on initial load:
+   - Slide 1: -0.8s  -> active from t=0.0s to t=3.2s (fades out by 4.0s)
+   - Slide 2: -12.8s -> starts fading in at t=3.2s (opaque 4.0s–7.2s)
+   - Slide 3: -8.8s  -> starts fading in at t=7.2s (opaque 8.0s–11.2s)
+   - Slide 4: -4.8s  -> starts fading in at t=11.2s (opaque 12.0s–15.2s)
+*/
+.slide-1,
+.slide-1 img,
+.dot-1 {
+  animation-delay: -0.8s;
+}
+
+.slide-2,
+.slide-2 img,
+.dot-2 {
+  animation-delay: -12.8s;
+}
+
+.slide-3,
+.slide-3 img,
+.dot-3 {
+  animation-delay: -8.8s;
+}
+
+.slide-4,
+.slide-4 img,
+.dot-4 {
+  animation-delay: -4.8s;
+}
+
+/* ==========================================================================
+   Gradient Scrim & Readable Slide Captions
+   ========================================================================== */
+.slide-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 3.5vw, 2.25rem) clamp(1.2rem, 3vw, 1.85rem);
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.84) 0%,
+    rgba(15, 23, 42, 0.48) 45%,
+    rgba(15, 23, 42, 0) 100%
+  );
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.caption-index {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(248, 250, 252, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-caption h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.slide-caption p {
+  font-size: clamp(0.875rem, 1.4vw, 0.975rem);
+  color: rgba(241, 245, 249, 0.9);
+  max-width: 52ch;
+}
+
+/* ==========================================================================
+   Footer Bar: Synced Dot Indicators, Hint & Progress Bar
+   ========================================================================== */
+.slideshow-footer {
+  padding: 0.95rem clamp(1.1rem, 3vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--color-surface);
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--color-dot-inactive);
+  animation: dotIndicator var(--cycle-duration) infinite ease-in-out;
+}
+
+.pause-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+  animation: progressBar var(--slide-duration) linear infinite;
+}
+
+/* ==========================================================================
+   Pause-on-Hover: Freeze Slides, Zoom, Dots & Progress Bar
+   ========================================================================== */
+.slideshow-card:hover .slide,
+.slideshow-card:hover .slide img,
+.slideshow-card:hover .dot,
+.slideshow-card:hover .progress-fill {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Keyframes (16s total cycle = 4 slides x 4s each)
+   - 0% -> 5%   (0.0s -> 0.8s): Crossfade in
+   - 5% -> 25%  (0.8s -> 4.0s): Fully visible hold
+   - 25% -> 30% (4.0s -> 4.8s): Crossfade out while next slide fades in
+   - 30% -> 100%              : Hidden waiting for next cycle
+   ========================================================================== */
+@keyframes slideCrossfade {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Gentle Ken Burns zoom during each slide's visible window */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+/* Active dot widens and highlights in sync with its matching slide */
+@keyframes dotIndicator {
+  0%,
+  30%,
+  100% {
+    width: 8px;
+    background-color: var(--color-dot-inactive);
+  }
+  5%,
+  25% {
+    width: 24px;
+    background-color: var(--color-accent);
+  }
+}
+
+/* 4-second linear progress indicator matching each slide interval */
+@keyframes progressBar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   Responsive Design: Mobile Aspect Ratio & Spacing
+   ========================================================================== */
+@media (max-width: 600px) {
+  .slideshow-card {
+    border-radius: 18px;
+  }
+
+  .slideshow-stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .slide-caption p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .pause-hint {
+    display: none;
+  }
+
+  .slideshow-footer {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Respect Reduced Motion Preferences
+   Display Slide 1 statically with animations disabled
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide img,
+  .dot,
+  .progress-fill {
+    animation: none;
+  }
+
+  .slide-1 {
+    opacity: 1;
+  }
+
+  .dot-1 {
+    width: 24px;
+    background-color: var(--color-accent);
+  }
+
+  .progress-fill {
+    transform: scaleX(1);
+  }
+}

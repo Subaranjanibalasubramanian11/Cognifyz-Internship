@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure CSS Image Gallery &amp; Lightbox</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings & Inter for body/captions -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3 :target lightbox, no JS or frameworks) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="gallery" class="page">
+    <div class="container">
+      <!-- Clean minimalist gallery header -->
+      <header class="page-header">
+        <span class="eyebrow">Level 3 &middot; CSS Lightbox</span>
+        <h1>Curated Visual Gallery</h1>
+        <p>
+          Select any thumbnail to inspect the high-resolution photograph inside
+          a pure CSS <code>:target</code> lightbox overlay with keyboard-friendly
+          controls and zero JavaScript.
+        </p>
+      </header>
+
+      <!-- Responsive thumbnail grid: 3 cols desktop -> 2 cols tablet -> 1 col mobile -->
+      <section class="gallery-grid" aria-label="Photography gallery thumbnails">
+        <!-- Thumbnail 1 -->
+        <a
+          href="#photo-1"
+          class="gallery-card"
+          aria-label="Enlarge Quiet Workspace photograph"
+        >
+          <figure class="thumb-figure">
+            <img
+              src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80"
+              alt="Minimalist creative workspace with a laptop, notebook, and coffee cup on a bright wooden desk"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+          <div class="thumb-caption">
+            <span class="thumb-title">Quiet Workspace</span>
+            <span class="thumb-meta">01</span>
+          </div>
+        </a>
+
+        <!-- Thumbnail 2 -->
+        <a
+          href="#photo-2"
+          class="gallery-card"
+          aria-label="Enlarge Glass Studio photograph"
+        >
+          <figure class="thumb-figure">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+              alt="Sunlit modern architectural workspace with clean glass partitions and minimalist desks"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+          <div class="thumb-caption">
+            <span class="thumb-title">Glass Studio</span>
+            <span class="thumb-meta">02</span>
+          </div>
+        </a>
+
+        <!-- Thumbnail 3 -->
+        <a
+          href="#photo-3"
+          class="gallery-card"
+          aria-label="Enlarge Urban Geometry photograph"
+        >
+          <figure class="thumb-figure">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+              alt="Upward perspective of sleek modern glass skyscraper facades forming geometric lines"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="thumb-caption">
+            <span class="thumb-title">Urban Geometry</span>
+            <span class="thumb-meta">03</span>
+          </div>
+        </a>
+
+        <!-- Thumbnail 4 -->
+        <a
+          href="#photo-4"
+          class="gallery-card"
+          aria-label="Enlarge Warm Minimalism photograph"
+        >
+          <figure class="thumb-figure">
+            <img
+              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+              alt="Minimalist sunlit room with neutral tones, clean shelving, and balanced interior styling"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="thumb-caption">
+            <span class="thumb-title">Warm Minimalism</span>
+            <span class="thumb-meta">04</span>
+          </div>
+        </a>
+
+        <!-- Thumbnail 5 -->
+        <a
+          href="#photo-5"
+          class="gallery-card"
+          aria-label="Enlarge Open Living photograph"
+        >
+          <figure class="thumb-figure">
+            <img
+              src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80"
+              alt="Contemporary open-plan living room featuring natural light and understated furniture"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="thumb-caption">
+            <span class="thumb-title">Open Living</span>
+            <span class="thumb-meta">05</span>
+          </div>
+        </a>
+
+        <!-- Thumbnail 6 -->
+        <a
+          href="#photo-6"
+          class="gallery-card"
+          aria-label="Enlarge Alpine Stillness photograph"
+        >
+          <figure class="thumb-figure">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+              alt="Calm river winding through a misty mountain valley surrounded by pines and granite cliffs"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="thumb-caption">
+            <span class="thumb-title">Alpine Stillness</span>
+            <span class="thumb-meta">06</span>
+          </div>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       Pure-CSS :target Lightbox Overlays (One dialog per photograph)
+       Clicking the backdrop or Close button targets #gallery to dismiss
+       ====================================================================== -->
+
+  <!-- Lightbox 1 -->
+  <div id="photo-1" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-1">
+    <a href="#gallery" class="lightbox-backdrop" aria-label="Close enlarged image"></a>
+    <figure class="lightbox-dialog">
+      <a href="#gallery" class="lightbox-close" aria-label="Close image viewer">&times;</a>
+      <div class="lightbox-media">
+        <a href="#photo-6" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</a>
+        <img
+          src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=85"
+          alt="Minimalist creative workspace with a laptop, notebook, and coffee cup on a bright wooden desk"
+        />
+        <a href="#photo-2" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</a>
+      </div>
+      <figcaption class="lightbox-caption">
+        <div>
+          <h2 id="lb-title-1">Quiet Workspace</h2>
+          <p>Focused desk composition bathed in soft morning light.</p>
+        </div>
+        <span class="lightbox-count">1 / 6</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Lightbox 2 -->
+  <div id="photo-2" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-2">
+    <a href="#gallery" class="lightbox-backdrop" aria-label="Close enlarged image"></a>
+    <figure class="lightbox-dialog">
+      <a href="#gallery" class="lightbox-close" aria-label="Close image viewer">&times;</a>
+      <div class="lightbox-media">
+        <a href="#photo-1" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</a>
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85"
+          alt="Sunlit modern architectural workspace with clean glass partitions and minimalist desks"
+        />
+        <a href="#photo-3" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</a>
+      </div>
+      <figcaption class="lightbox-caption">
+        <div>
+          <h2 id="lb-title-2">Glass Studio</h2>
+          <p>Clean architectural partitions designed for open collaboration.</p>
+        </div>
+        <span class="lightbox-count">2 / 6</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Lightbox 3 -->
+  <div id="photo-3" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-3">
+    <a href="#gallery" class="lightbox-backdrop" aria-label="Close enlarged image"></a>
+    <figure class="lightbox-dialog">
+      <a href="#gallery" class="lightbox-close" aria-label="Close image viewer">&times;</a>
+      <div class="lightbox-media">
+        <a href="#photo-2" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</a>
+        <img
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85"
+          alt="Upward perspective of sleek modern glass skyscraper facades forming geometric lines"
+        />
+        <a href="#photo-4" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</a>
+      </div>
+      <figcaption class="lightbox-caption">
+        <div>
+          <h2 id="lb-title-3">Urban Geometry</h2>
+          <p>Repeating steel and glass grids converging against the sky.</p>
+        </div>
+        <span class="lightbox-count">3 / 6</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Lightbox 4 -->
+  <div id="photo-4" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-4">
+    <a href="#gallery" class="lightbox-backdrop" aria-label="Close enlarged image"></a>
+    <figure class="lightbox-dialog">
+      <a href="#gallery" class="lightbox-close" aria-label="Close image viewer">&times;</a>
+      <div class="lightbox-media">
+        <a href="#photo-3" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</a>
+        <img
+          src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=85"
+          alt="Minimalist sunlit room with neutral tones, clean shelving, and balanced interior styling"
+        />
+        <a href="#photo-5" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</a>
+      </div>
+      <figcaption class="lightbox-caption">
+        <div>
+          <h2 id="lb-title-4">Warm Minimalism</h2>
+          <p>Restrained palettes and natural textures in quiet harmony.</p>
+        </div>
+        <span class="lightbox-count">4 / 6</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Lightbox 5 -->
+  <div id="photo-5" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-5">
+    <a href="#gallery" class="lightbox-backdrop" aria-label="Close enlarged image"></a>
+    <figure class="lightbox-dialog">
+      <a href="#gallery" class="lightbox-close" aria-label="Close image viewer">&times;</a>
+      <div class="lightbox-media">
+        <a href="#photo-4" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</a>
+        <img
+          src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=85"
+          alt="Contemporary open-plan living room featuring natural light and understated furniture"
+        />
+        <a href="#photo-6" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</a>
+      </div>
+      <figcaption class="lightbox-caption">
+        <div>
+          <h2 id="lb-title-5">Open Living</h2>
+          <p>Airy proportions and contemporary seating built for calm.</p>
+        </div>
+        <span class="lightbox-count">5 / 6</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Lightbox 6 -->
+  <div id="photo-6" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-6">
+    <a href="#gallery" class="lightbox-backdrop" aria-label="Close enlarged image"></a>
+    <figure class="lightbox-dialog">
+      <a href="#gallery" class="lightbox-close" aria-label="Close image viewer">&times;</a>
+      <div class="lightbox-media">
+        <a href="#photo-5" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</a>
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85"
+          alt="Calm river winding through a misty mountain valley surrounded by pines and granite cliffs"
+        />
+        <a href="#photo-1" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</a>
+      </div>
+      <figcaption class="lightbox-caption">
+        <div>
+          <h2 id="lb-title-6">Alpine Stillness</h2>
+          <p>Soft valley mist settling along granite peaks at dusk.</p>
+        </div>
+        <span class="lightbox-count">6 / 6</span>
+      </figcaption>
+    </figure>
+  </div>
+</body>
+</html>

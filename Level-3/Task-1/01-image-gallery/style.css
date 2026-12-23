@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Shared minimalist design system across Levels 1, 2 & 3
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-media-fallback: #e2e8f0;
+  --color-backdrop: rgba(15, 23, 42, 0.82);
+
+  /* Primary Accent */
+  --color-accent: #2563eb;
+  --color-accent-soft: #eff6ff;
+  --color-accent-border: rgba(37, 99, 235, 0.22);
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1120px;
+  --page-padding: clamp(1.25rem, 4vw, 2.75rem);
+
+  /* Radii & Elevation */
+  --radius-card: 20px;
+  --radius-dialog: 22px;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 26px -12px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 20px 40px -14px rgba(15, 23, 42, 0.14);
+  --shadow-dialog: 0 28px 80px -20px rgba(0, 0, 0, 0.45);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-ui: 0.28s var(--ease-out-expo);
+  --transition-media: 0.6s var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   Base Reset & Global Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent background scroll while a CSS :target lightbox is active */
+body:has(.lightbox:target) {
+  overflow: hidden;
+}
+
+code {
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Page Layout & Header
+   ========================================================================== */
+.page {
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--page-padding);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.page-header {
+  max-width: 640px;
+  margin: 0 auto clamp(2.25rem, 4.5vw, 3.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.page-header p {
+  font-size: clamp(0.975rem, 1.25vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   Responsive Thumbnail Grid (3 -> 2 -> 1 columns)
+   ========================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2.2vw, 1.65rem);
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform var(--transition-ui),
+    box-shadow var(--transition-ui),
+    border-color var(--transition-ui);
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-accent-border);
+}
+
+.gallery-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.thumb-figure {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-media-fallback);
+}
+
+.thumb-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-media);
+  will-change: transform;
+}
+
+.gallery-card:hover .thumb-figure img {
+  transform: scale(1.06);
+}
+
+.thumb-caption {
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.thumb-title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.thumb-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Pure-CSS :target Lightbox Overlay
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-ui),
+    visibility var(--transition-ui);
+}
+
+/* Reveal overlay when its anchor ID matches the URL hash */
+.lightbox:target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Full-screen dark backdrop link that closes the lightbox on click */
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+
+/* Enlarged photo card */
+.lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-dialog);
+  box-shadow: var(--shadow-dialog);
+  transform: translateY(10px) scale(0.97);
+  transition: transform var(--transition-ui);
+}
+
+.lightbox:target .lightbox-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Close (x) button */
+.lightbox-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(15, 23, 42, 0.62);
+  color: #ffffff;
+  font-size: 1.55rem;
+  line-height: 1;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    background-color var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+.lightbox-close:hover {
+  background-color: rgba(15, 23, 42, 0.85);
+  transform: scale(1.06);
+}
+
+/* Enlarged image wrapper + Prev/Next navigation arrows */
+.lightbox-media {
+  position: relative;
+  width: 100%;
+  background-color: #0f172a;
+}
+
+.lightbox-media img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(15, 23, 42, 0.58);
+  color: #ffffff;
+  font-size: 1.8rem;
+  line-height: 1;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    background-color var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+.lightbox-nav:hover {
+  background-color: rgba(37, 99, 235, 0.92);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-prev {
+  left: 0.9rem;
+}
+
+.lightbox-next {
+  right: 0.9rem;
+}
+
+/* High-visibility focus outlines inside lightbox */
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-accent);
+}
+
+/* Caption bar below enlarged photograph */
+.lightbox-caption {
+  padding: 1.15rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--color-surface);
+}
+
+.lightbox-caption h2 {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.lightbox-caption p {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.15rem;
+}
+
+.lightbox-count {
+  flex-shrink: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints: Tablet (2 cols) & Mobile (1 col)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-dialog {
+    border-radius: 16px;
+  }
+
+  .lightbox-media img {
+    max-height: 60vh;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.5rem;
+  }
+
+  .lightbox-close {
+    width: 36px;
+    height: 36px;
+    font-size: 1.35rem;
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .lightbox-caption {
+    padding: 1rem 1.15rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Respect Reduced Motion Preferences
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card,
+  .thumb-figure img,
+  .lightbox,
+  .lightbox-dialog,
+  .lightbox-close,
+  .lightbox-nav {
+    transition: none;
+  }
+
+  .gallery-card:hover,
+  .gallery-card:hover .thumb-figure img,
+  .lightbox-close:hover,
+  .lightbox-nav:hover {
+    transform: none;
+  }
+}

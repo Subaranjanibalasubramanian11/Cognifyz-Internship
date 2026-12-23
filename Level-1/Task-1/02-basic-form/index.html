@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Email Form</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings & Inter for body/UI text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3, no frameworks or JavaScript) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Main viewport wrapper centering the form card -->
+  <main class="page">
+    <!-- Minimalist editorial card matching the 01-simple-webpage design system -->
+    <section class="form-card" aria-labelledby="form-heading">
+      <header class="form-header">
+        <h1 id="form-heading">Stay in the loop</h1>
+        <p class="form-description">
+          Enter your email address below to receive occasional updates and
+          notes on clean web craftsmanship.
+        </p>
+      </header>
+
+      <!-- Basic HTML5 form: strictly one input field and one submit button -->
+      <form class="signup-form" action="#" method="post">
+        <div class="form-group">
+          <label for="email-input">Email address</label>
+          <div class="form-row">
+            <input
+              id="email-input"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <button type="submit">Subscribe</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

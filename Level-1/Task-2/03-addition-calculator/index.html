@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Addition Calculator</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings/result & Inter for UI/body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3, no frameworks) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- External Vanilla JavaScript (deferred until DOM is parsed) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Main viewport wrapper centering the calculator card -->
+  <main class="page">
+    <section class="card" aria-labelledby="page-heading">
+      <header class="card-header">
+        <h1 id="page-heading">Addition Calculator</h1>
+        <p class="card-description">
+          Enter any two integers or decimal numbers below to compute their sum
+          accurately.
+        </p>
+      </header>
+
+      <!-- Semantic form using custom inline validation via script.js -->
+      <form id="calculator-form" class="calculator-form" novalidate>
+        <div class="inputs-grid">
+          <div class="field-group">
+            <label for="first-number">First Number</label>
+            <input
+              id="first-number"
+              name="firstNumber"
+              type="number"
+              step="any"
+              inputmode="decimal"
+              placeholder="e.g. 12"
+              required
+            />
+          </div>
+
+          <div class="operator-badge" aria-hidden="true">+</div>
+
+          <div class="field-group">
+            <label for="second-number">Second Number</label>
+            <input
+              id="second-number"
+              name="secondNumber"
+              type="number"
+              step="any"
+              inputmode="decimal"
+              placeholder="e.g. 8"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Polite inline validation message -->
+        <p
+          id="error-message"
+          class="error-message"
+          role="alert"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <!-- Primary submit and secondary reset actions -->
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Calculate Sum</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+
+      <!-- Highlighted result output panel -->
+      <output
+        id="result-panel"
+        class="result-panel"
+        for="first-number second-number"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <span id="result-equation" class="result-equation">
+          Enter two numbers to add
+        </span>
+        <span id="result-value" class="result-value">&mdash;</span>
+      </output>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Layout with CSS Media Queries</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings & Inter for body/UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Pure CSS3 Media Queries, no frameworks or JS) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. Compact Header with Brand Title & Pure-CSS Viewport Badge -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Atelier Web</span>
+      </div>
+
+      <!-- Pure-CSS indicator toggled exclusively by @media queries -->
+      <span class="viewport-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span class="badge-label badge-desktop">Desktop &middot; &gt;1024px</span>
+        <span class="badge-label badge-tablet">Tablet &middot; &le;1024px</span>
+        <span class="badge-label badge-mobile">Mobile &middot; &le;768px</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- 2. Hero Section: 2-column split on desktop, stacked on tablet/mobile -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <p class="eyebrow">CSS Media Queries</p>
+        <h1 id="hero-heading">Layouts that adapt naturally to every screen</h1>
+        <p class="hero-text">
+          Modern responsive design starts with clean semantic markup and a
+          disciplined set of breakpoints. Resize your browser window to watch
+          each section reflow seamlessly across desktop, tablet, and mobile
+          viewports without a single line of JavaScript.
+        </p>
+      </div>
+
+      <figure class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+          alt="Bright minimalist studio interior with glass walls and balanced architectural lines"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    </section>
+
+    <!-- 3. Highlights Section: 3 cols desktop -> 2 cols tablet -> 1 col mobile -->
+    <section class="highlights-section" aria-labelledby="highlights-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Core Principles</p>
+        <h2 id="highlights-heading">Designed for graceful reflow</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="surface-card feature-card">
+          <span class="index-badge">01</span>
+          <h3>Fluid Grids</h3>
+          <p>
+            Flexible grid tracks collapse cleanly from three columns to two, and
+            finally to a single readable stack as horizontal space narrows.
+          </p>
+        </article>
+
+        <article class="surface-card feature-card">
+          <span class="index-badge">02</span>
+          <h3>Scaled Typography</h3>
+          <p>
+            Headings, body copy, and section spacing adjust proportionally at
+            every breakpoint to preserve clear hierarchy and comfortable reading.
+          </p>
+        </article>
+
+        <article class="surface-card feature-card">
+          <span class="index-badge">03</span>
+          <h3>Zero Overflow</h3>
+          <p>
+            Responsive image ratios, constrained containers, and safe padding
+            prevent awkward horizontal scrolling even on compact mobile screens.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Editorial Split: Main Article + Sidebar (stacked below 1024px) -->
+    <section class="editorial-grid" aria-label="Detailed notes and breakpoints">
+      <article class="surface-card main-article">
+        <p class="eyebrow">Editorial Layout</p>
+        <h2>How breakpoints shape the reading experience</h2>
+        <p>
+          Rather than shrinking a desktop layout down until text becomes cramped,
+          targeted media queries restructure each zone when the content calls
+          for it. Wide monitors benefit from asymmetric columns that keep
+          primary prose paired with contextual reference material.
+        </p>
+        <p>
+          On tablets and phones, stacking the main article above the sidebar
+          preserves a comfortable measure of roughly 55 to 65 characters per
+          line, ensuring every paragraph remains effortless to scan.
+        </p>
+      </article>
+
+      <aside class="surface-card sidebar-card" aria-labelledby="sidebar-heading">
+        <h3 id="sidebar-heading">Active Breakpoints</h3>
+        <ul class="breakpoint-list">
+          <li>
+            <span class="bp-name">Desktop</span>
+            <span class="bp-rule">&gt; 1024px</span>
+          </li>
+          <li>
+            <span class="bp-name">Tablet</span>
+            <span class="bp-rule">&le; 1024px</span>
+          </li>
+          <li>
+            <span class="bp-name">Mobile</span>
+            <span class="bp-rule">&le; 768px</span>
+          </li>
+          <li>
+            <span class="bp-name">Compact</span>
+            <span class="bp-rule">&le; 480px</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <!-- 5. Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Atelier Web &mdash; Pure HTML5 &amp; CSS3 Media Queries</p>
+      <p class="footer-note">Built without frameworks or JavaScript</p>
+    </div>
+  </footer>
+</body>
+</html>

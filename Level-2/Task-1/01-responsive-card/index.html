@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootstrap 5 Responsive Card</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings & Inter for body/UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS via CDN (Official SRI hash) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous"
+  />
+
+  <!-- Custom Stylesheet layered over Bootstrap 5 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-viewport flex container centering the Bootstrap grid row -->
+  <main class="min-vh-100 d-flex align-items-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <!-- Responsive column sizing across mobile, tablet, and desktop -->
+        <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+          <!-- Minimalist Bootstrap 5 card component -->
+          <article class="card feature-card overflow-hidden">
+            <!-- Clipped 16:9 media wrapper for subtle hover zoom -->
+            <div class="ratio ratio-16x9 card-media">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                class="card-img-top object-fit-cover"
+                alt="Sunlit modern architectural workspace with clean glass partitions and minimalist desks"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+
+            <!-- Card body with category badge, title, text, and action button -->
+            <div class="card-body p-4 p-sm-5">
+              <span class="badge rounded-pill category-badge mb-3">
+                Design Systems
+              </span>
+
+              <h1 class="card-title h4 fw-bold mb-2">
+                Spaces Built for Focus
+              </h1>
+
+              <p class="card-text mb-4">
+                Clean geometry, generous spacing, and intentional contrast turn
+                everyday interfaces into calm digital environments that adapt
+                effortlessly to every screen.
+              </p>
+
+              <button type="button" class="btn btn-accent">
+                Explore Case Study
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
